@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picklelicious | Home of the Best Pickled Mangoes</title>
+    <style>
+        /* CSS Variables for Brand Colors */
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #2E7D32;
+            --earth-brown: #795548;
+            --light-beige: #F5F5DC;
+            --accent-orange: #FF9800;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 0.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        nav .logo img {
+            height: 60px; 
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+        }
+
+        nav ul li { margin-left: 20px; }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--accent-orange); }
+
+        /* Hero Section */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .slides {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+            width: 90%;
+        }
+
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.2rem; font-style: italic; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { transform: scale(1.05); background-color: #e68a00; }
+
+        /* General Section Styling */
+        section { padding: 80px 10%; }
+        .section-title {
+            text-align: center;
+            color: var(--dark-green);
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        #products { background-color: var(--light-beige); }
+        .flavor-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .flavor-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--dark-green);
+            background: transparent;
+            cursor: pointer;
+            border-radius: 5px;
+            color: var(--dark-green);
+            font-weight: bold;
+        }
+
+        .flavor-btn.active {
+            background-color: var(--dark-green);
+            color: white;
+        }
+
+        .product-card {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Layout */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background-color: var(--light-beige);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 8px solid var(--primary-green);
+        }
+
+        .contact-info-card h3 { color: var(--earth-brown); margin-top: 0; }
+        .info-group { margin-bottom: 25px; }
+        .info-group strong { display: block; color: var(--dark-green); font-size: 0.9rem; text-transform: uppercase; }
+        .info-group p { margin: 5px 0 0 0; font-size: 1.1rem; }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        footer {
+            background: var(--earth-brown);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        @media (max-width: 850px) {
+            .about-grid, .contact-layout { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.2rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body id="main">
+
+    <nav>
+        <div class="logo">
+            <a href="#main">
+                <img src="EUONOIAFINAL.png" alt="Picklelicious Logo">
+            </a>
+        </div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slides fade">
+            <img src="https://images.unsplash.com/photo-1591073113125-e46713c829ed?auto=format&fit=crop&q=80&w=1920" alt="Pickled Mango 1">
+        </div>
+        <div class="slides fade">
+            <img src="3.jpg" alt="Pickled Mango 2">
+        </div>
+        <div class="slides fade">
+            <img src="2.jpg" alt="Fresh Mangoes">
+        </div>
+
+        <div class="hero-content">
+            <h1>Picklelicious by Eunoia</h1>
+            <p>A modern twist to a timeless Filipino snack. Supporting local farmers, one jar at a time.</p>
+            <a href="#products" class="btn">Order Now - ₱50.00</a>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-grid">
+            <div>
+                <h3>Fresh, Exciting, & Culturally Meaningful</h3>
+                <p>Picklelicious reflects our commitment to offering a snack that is rooted in Filipino food culture. We transform locally sourced green mangoes into small-batch creations that are both traditional and innovative.</p>
+                <p><strong>Our Vision:</strong> To become a trusted local brand that redefines traditional Filipino snacks by offering fresh, flavorful, and sustainable pickled mango products.</p>
+            </div>
+            <div style="background: var(--primary-green); color: white; padding: 40px; border-radius: 15px;">
+                <h4 style="margin-top:0;">The Picklelicious Quality</h4>
+                <ul style="padding-left: 20px;">
+                    <li>Locally Sourced Green Mangoes</li>
+                    <li>Sustainable & Reusable Jars</li>
+                    <li>No Artificial Preservatives</li>
+                    <li>Year-round Availability</li>
+                    <li>Supports Local Tagoloan Farmers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Choose Your Flavor</h2>
+        <div class="flavor-selector">
+            <button class="flavor-btn" onclick="updateFlavor('Spicy')">Spicy</button>
+            <button class="flavor-btn" onclick="updateFlavor('Sour')">Sour</button>
+            <button class="flavor-btn active" onclick="updateFlavor('Combination')">The Mix (Best Seller)</button>
+        </div>
+
+        <div class="product-card">
+            <h3 id="flavorTitle" style="color: var(--dark-green); font-size: 1.8rem;">Combination Flavored Mango</h3>
+            <p id="flavorDesc">Our signature mix of sweet, spicy, and sour — catering to the diverse Filipino palate. This is preferred by over 83% of our customers!</p>
+            <h2 style="color: var(--earth-brown); font-size: 2rem; margin: 20px 0;">₱50.00</h2>
+            <a href="#contact" class="btn">Click to Order</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-layout">
+            <div class="contact-info-card">
+                <h3>Contact Details</h3>
+                <div class="info-group">
+                    <strong>📍 Location</strong>
+                    <p>M. H. Del Pilar Street, Baluarte, Tagoloan, Misamis Oriental</p>
+                </div>
+                <div class="info-group">
+                    <strong>📞 Phone (Orders)</strong>
+                    <p>0906 166 6891 / 09354731482</p>
+                </div>
+                <div class="info-group">
+                    <strong>✉️ Email</strong>
+                    <p>Pauladriane.obasa@gmail.com</p>
+                </div>
+                <div class="info-group">
+                    <strong>⏰ Business Hours</strong>
+                    <p>Monday - Saturday: 8:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3>Send an Order Inquiry</h3>
+                <form action="https://formspree.io/f/xnjbozjw" method="POST" id="contactForm">
+                    <input type="text" name="full_name" placeholder="Your Full Name" required>
+                    <input type="email" name="email" placeholder="Your Email Address" required>
+                    <input type="tel" name="phone" placeholder="Phone Number (e.g. 09123456789)" required>
+                    <input type="text" name="location" placeholder="Delivery/Pickup Location" required>
+                    <input type="number" name="quantity" placeholder="Quantity of Jars" min="1" required>
+                    <textarea name="message" rows="5" placeholder="Special instructions or preferred flavors..." required></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Order Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Picklelicious by Eunoia. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; opacity: 0.8;">Quality Handcrafted Pickles from Tagoloan | General Manager: Marianne Estrada</p>
+    </footer>
+
+    <script>
+        // --- IMAGE SLIDER LOGIC ---
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("slides");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            setTimeout(showSlides, 4000);
+        }
+
+        // --- PRODUCT FLAVOR LOGIC ---
+        function updateFlavor(flavor) {
+            const title = document.getElementById('flavorTitle');
+            const desc = document.getElementById('flavorDesc');
+            const buttons = document.querySelectorAll('.flavor-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.includes(flavor)) btn.classList.add('active');
+            });
+
+            if(flavor === 'Spicy') {
+                title.innerText = "Spicy Pickled Mango";
+                desc.innerText = "For those who love a bold kick! Fresh green mangoes infused with selected local spices and a hot chili blend.";
+            } else if(flavor === 'Sour') {
+                title.innerText = "Classic Sour Pickled Mango";
+                desc.innerText = "The nostalgic, mouth-watering sourness of traditional Filipino burong mangga. Simple and fresh.";
+            } else {
+                title.innerText = "Combination Flavored Mango";
+                desc.innerText = "Our signature mix of sweet, spicy, and sour — catering to the diverse Filipino palate. This is preferred by over 83% of our customers!";
+            }
+        } // Fixed missing closing brace here
+    </script>
+</body>
+</html>
